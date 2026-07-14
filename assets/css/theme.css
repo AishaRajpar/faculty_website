@@ -1,0 +1,168 @@
+/* ===========================================================
+   Faculty Website — Shared Visual Theme
+   Institutional, letterhead-inspired identity.
+   =========================================================== */
+
+:root {
+  --color-primary: #0F6E56;
+  --color-primary-dark: #0A4F3F;
+  --color-primary-light: #E8F3F0;
+  --color-accent: #EF9F27;
+  --color-bg: #F6F8F6;
+  --color-surface: #FFFFFF;
+  --color-text: #1E2A27;
+  --color-text-muted: #64756F;
+  --color-border: #E1E8E5;
+  --color-danger: #C0392B;
+  --color-success: #1F8A5F;
+
+  --font-display: 'Fraunces', 'Georgia', serif;
+  --font-body: 'Inter', 'Poppins', sans-serif;
+
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-soft: 0 10px 30px rgba(15, 110, 86, 0.08);
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+h1, h2, h3, h4, h5, .display-heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  letter-spacing: -0.01em;
+}
+
+/* Letterhead rule — the site's signature device.
+   A thin gold rule over a soft teal rule, used under the navbar
+   and beneath page headings, echoing a formal academic letterhead. */
+.letterhead-rule {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-accent) 60px, var(--color-primary-light) 60px);
+}
+
+.page-heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  position: relative;
+  padding-bottom: 14px;
+  margin-bottom: 28px;
+}
+
+.page-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 64px;
+  height: 3px;
+  background: var(--color-accent);
+}
+
+.page-heading.text-center::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Cards */
+.card {
+  border: none !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-soft);
+}
+
+.card-header {
+  font-family: var(--font-display);
+  border: none !important;
+}
+
+/* Buttons — brand teal, warm hover */
+.btn, button[type="submit"] {
+  border-radius: 8px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+/* Badges / chips used for roles, statuses */
+.chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Navbar polish */
+.navbar {
+  background: var(--color-primary-dark) !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+
+.navbar-brand {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Footer polish */
+footer, .site-footer {
+  background: var(--color-primary-dark) !important;
+}
+
+/* Subtle focus ring for accessibility */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ===========================================================
+   RESPONSIVE BREAKPOINTS
+   Mobile: < 576px | Tablet: 576px – 991px | Laptop/Desktop: 992px+
+   =========================================================== */
+
+/* Tablet & below */
+@media (max-width: 991px) {
+  .container { padding-left: 20px; padding-right: 20px; }
+  h1 { font-size: 32px; }
+  h2 { font-size: 26px; }
+  .card-body { padding: 20px !important; }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  body { font-size: 15px; }
+  h1 { font-size: 26px; }
+  h2 { font-size: 22px; }
+  .page-heading { margin-bottom: 20px; }
+  .btn { width: 100%; }
+  .card { border-radius: 12px !important; }
+  .card-body { padding: 16px !important; }
+  table { font-size: 13px; }
+  .container { padding-left: 16px; padding-right: 16px; }
+}
+
+/* Prevent any table from breaking mobile layout site-wide */
+.table-responsive, table {
+  max-width: 100%;
+}
+@media (max-width: 576px) {
+  table:not(.table-responsive table) {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+/* Images never overflow their container */
+img { max-width: 100%; height: auto; }
